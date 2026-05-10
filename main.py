@@ -25,27 +25,27 @@ icons = [
 ]
 
 while True:
-        if button_a.was_pressed():
-                if on == 1:
-                        on = 0
-                        if index == 5:
-                                audio.play(Sound.HAPPY)
-                                sokudo -= 10
-                                display.show(int(zikan / 1000))
-                                sleep(1000)
-                                score += 9000 - zikan
-                                display.show('SCORE=')
-                                display.show(score)
-                                zikan = 0
-                else:
-                        on = 1
+    if button_a.was_pressed():
         if on == 1:
-                display.show(icons[index])
-                index += 1
-                zikan += sokudo
-                if index >= len(icons):
-                        index = 0
-                sleep(sokudo)
-        if score <= -1:
-                display.scroll('GAMEOVER')
-                audio.play(Sound.SAD)
+            on = 0
+            if index == 5:
+                audio.play(Sound.HAPPY)
+                sokudo -= 10
+                display.show(int(zikan / 1000))
+                sleep(1000)
+                score += 9000 - zikan
+                display.show('SCORE=')
+                display.show(score)
+                zikan = 0
+        else:
+            on = 1
+    if on == 1:
+        display.show(icons[index])
+        index += 1
+        zikan += sokudo
+        if index >= len(icons):
+            index = 0
+        sleep(sokudo)
+    if score <= -1:
+        display.scroll('GAMEOVER')
+        audio.play(Sound.SAD)
